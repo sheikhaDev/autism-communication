@@ -119,6 +119,7 @@
     const end = view.querySelector('#end');
     if (end && !view.querySelector('.eval-link')) {
       const link = document.querySelector('header .eval-link').cloneNode(true);
+      link.hidden = false;
       end.before(link);
     }
   }
