@@ -1,5 +1,42 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أنشطة التواصل</title>
 <link rel="stylesheet" href="./styles.css?v=iphone-audio-2">
-<header><span style="margin-inline-end:auto"></span><button id="home" aria-label="العودة إلى البداية">⌂</button><button id="sound" aria-label="كتم الصوت">🔊</button><button id="settings" aria-label="إعدادات المرافق">⚙</button></header><main id="view"></main>
-<dialog class="modal" id="config"><h2>إعدادات المرافق</h2><p>جهّز تفاحة وكوب ماء ولعبة سيارة وصحنًا وصندوقًا مفتوحًا. اجلس بجانب الطفل ودعه يختار في النشاط الأخير.</p><p>تعمل الأنشطة بالتسجيلات المرفقة. اسحب على المجلس للالتفات، واضغط الأسهم للمشي. المس الغرض ثم المكان المضيء، أو اسحبه إليه. تسمع طلب الغرض الذي لمسته، ثم التشجيع عند إكمال المهمة.</p><p><button id="close">إغلاق</button></p></dialog><script src="./main.js?v=iphone-audio-2"></script></html>
+<header><a class="eval-link" href="?assessment=1">التقييم النهائي</a><button id="home" aria-label="العودة إلى البداية">⌂</button><button id="sound" aria-label="كتم الصوت">🔊</button><button id="settings" aria-label="إعدادات المرافق">⚙</button></header><main id="view"></main>
+<dialog class="modal" id="config"><h2>إعدادات المرافق</h2><p>جهّز تفاحة وكوب ماء ولعبة سيارة وصحنًا وصندوقًا مفتوحًا. اجلس بجانب الطفل ودعه يختار في النشاط الأخير.</p><p>تعمل الأنشطة بالتسجيلات المرفقة. اسحب على المجلس للالتفات، واضغط الأسهم للمشي. المس الغرض ثم المكان المضيء، أو اسحبه إليه. تسمع طلب الغرض الذي لمسته، ثم التشجيع عند إكمال المهمة.</p><p><button id="close">إغلاق</button></p></dialog><script src="./main.js?v=iphone-audio-2"></script><style>
+.eval-link{display:inline-flex;align-items:center;min-height:44px;margin-inline-end:auto;padding:6px 14px;border-radius:12px;background:#22665a;color:white;text-decoration:none;font-weight:bold}.assessment{max-width:820px;margin:auto;line-height:1.75}.assessment fieldset{margin:18px 0;padding:16px;background:white;border:1px solid #c4d4c9;border-radius:16px;min-width:0}.assessment legend{font-weight:bold;color:#195c4e}.levels{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.levels label{display:flex;align-items:center;gap:5px;min-height:44px;padding:5px 10px;border:1px solid #c9d6ce;border-radius:10px;cursor:pointer}.levels label:has(:checked){background:#deeee5;border-color:#246258}.support{margin-top:12px;padding:12px;background:#f5f1df;border-radius:10px}.assessment a{color:#195c4e}@media print{header,.eval-actions{display:none!important}.assessment fieldset{break-inside:avoid}}
+</style>
+<template id="assessment-template"><section class="assessment"><h1>التقييم النهائي</h1><p>للأخصائي أو المرافق. حدّد ما لاحظته في كل نشاط خلال هذه الجلسة.</p><fieldset><legend>التعرّف على الأشياء</legend><p>اختار صورة الغرض عند سماع اسمه.</p><div class="levels"><label><input type="radio" name="skill0" value="0"> استجاب باستقلالية</label><label><input type="radio" name="skill0" value="1"> استجاب بمساعدة</label><label><input type="radio" name="skill0" value="2"> لم يستجب</label><label><input type="radio" name="skill0" value="3"> لم يُنفّذ النشاط</label></div><div class="support" aria-live="polite" hidden><strong>خطة علاجية تعليمية مقترحة</strong><p>اعرض صورتين فقط، وسمِّ الغرض مرة واحدة. انتظر، ثم أشر إلى صورته إذا احتاج إلى تلميح. بدّل موضع الصورتين وأتح له محاولة أخرى.</p></div></fieldset>
+<fieldset><legend>تنفيذ الطلب في المحاكي</legend><p>اختار الغرض المطلوب ووضعه في المكان المضيء.</p><div class="levels"><label><input type="radio" name="skill1" value="0"> استجاب باستقلالية</label><label><input type="radio" name="skill1" value="1"> استجاب بمساعدة</label><label><input type="radio" name="skill1" value="2"> لم يستجب</label><label><input type="radio" name="skill1" value="3"> لم يُنفّذ النشاط</label></div><div class="support" aria-live="polite" hidden><strong>خطة علاجية تعليمية مقترحة</strong><p>اعرض خطوة واحدة، مثل لمس التفاحة. أشر بعدها إلى الصحن، ثم دع الطفل يجرّب توصيلها بنفسه عندما يكون مستعدًا.</p></div></fieldset>
+<fieldset><legend>الطلب في الواقع</legend><p>طلب غرضًا حقيقيًا باللمس أو الإشارة أو الكلام.</p><div class="levels"><label><input type="radio" name="skill2" value="0"> استجاب باستقلالية</label><label><input type="radio" name="skill2" value="1"> استجاب بمساعدة</label><label><input type="radio" name="skill2" value="2"> لم يستجب</label><label><input type="radio" name="skill2" value="3"> لم يُنفّذ النشاط</label></div><div class="support" aria-live="polite" hidden><strong>خطة علاجية تعليمية مقترحة</strong><p>ضع غرضين مألوفين أمام الطفل واسأله «شو تريد؟». انتظر وتقبّل الإشارة أو لمس الصورة، ثم أعطه ما اختاره. إذا رغب في التوقف، أتح له فرصة أخرى لاحقًا.</p></div></fieldset><p id="assessment-count" role="status">تم تسجيل ٠ من ٣ أنشطة.</p><div class="eval-actions"><button class="action" id="print-result">طباعة التقييم</button> <a href="./index.html">العودة إلى الأنشطة</a></div></section></template>
+<script>
+(() => {
+  const view = document.getElementById('view');
+  if (new URLSearchParams(location.search).has('assessment')) {
+    document.title = 'التقييم النهائي | أنشطة التواصل';
+    document.querySelector('header').hidden = true;
+    document.querySelector('header').style.display = 'none';
+    view.replaceChildren(document.getElementById('assessment-template').content.cloneNode(true));
+    function update() {
+      let count = 0;
+      for (const field of view.querySelectorAll('fieldset')) {
+        const selected = field.querySelector(':checked');
+        if (selected) count++;
+        field.querySelector('.support').hidden = selected?.value !== '2';
+      }
+      document.getElementById('assessment-count').textContent = 'تم تسجيل ' + count.toLocaleString('ar-OM',{numberingSystem:'arab'}) + ' من ٣ أنشطة.';
+    }
+    view.addEventListener('change', update);
+    window.addEventListener('pageshow', update);
+    document.getElementById('print-result').onclick = () => window.print();
+    return;
+  }
+  function addFinalLink() {
+    const end = view.querySelector('#end');
+    if (end && !view.querySelector('.eval-link')) {
+      const link = document.querySelector('header .eval-link').cloneNode(true);
+      end.before(link);
+    }
+  }
+  new MutationObserver(addFinalLink).observe(view,{childList:true,subtree:true});
+})();
+</script></html>
