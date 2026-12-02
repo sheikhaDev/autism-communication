@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أنشطة التواصل</title>
 <link rel="stylesheet" href="./styles.css?v=iphone-audio-2">
-<header><a class="eval-link" href="?assessment=1">التقييم النهائي</a><button id="home" aria-label="العودة إلى البداية">⌂</button><button id="sound" aria-label="كتم الصوت">🔊</button><button id="settings" aria-label="إعدادات المرافق">⚙</button></header><main id="view"></main>
+<header><button id="home" aria-label="العودة إلى البداية">⌂</button><button id="sound" aria-label="كتم الصوت">🔊</button><button id="settings" aria-label="إعدادات المرافق">⚙</button></header><main id="view"></main>
+<div class="result-location" id="result-location" hidden><a class="eval-link" href="?assessment=1">عرض نتيجة الجلسة</a></div>
 <dialog class="modal" id="config"><h2>إعدادات المرافق</h2><p>جهّز تفاحة وكوب ماء ولعبة سيارة وصحنًا وصندوقًا مفتوحًا. اجلس بجانب الطفل ودعه يختار في النشاط الأخير.</p><p>تعمل الأنشطة بالتسجيلات المرفقة. اسحب على المجلس للالتفات، واضغط الأسهم للمشي. المس الغرض ثم المكان المضيء، أو اسحبه إليه. تسمع طلب الغرض الذي لمسته، ثم التشجيع عند إكمال المهمة.</p><p><label><input id="enable-evaluation" type="checkbox"> إظهار تقييم المرافق أسفل كل نشاط</label></p><p><button id="close">إغلاق</button></p></dialog><script src="./main.js?v=iphone-audio-2"></script><style>
 .eval-link{display:inline-flex;align-items:center;min-height:44px;margin-inline-end:auto;padding:6px 14px;border-radius:12px;background:#22665a;color:white;text-decoration:none;font-weight:bold}.assessment{max-width:820px;margin:auto;line-height:1.75}.assessment fieldset{margin:18px 0;padding:16px;background:white;border:1px solid #c4d4c9;border-radius:16px;min-width:0}.assessment legend{font-weight:bold;color:#195c4e}.levels{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.levels label{display:flex;align-items:center;gap:5px;min-height:44px;padding:5px 10px;border:1px solid #c9d6ce;border-radius:10px;cursor:pointer}.levels label:has(:checked){background:#deeee5;border-color:#246258}.support{margin-top:12px;padding:12px;background:#f5f1df;border-radius:10px}.assessment a{color:#195c4e}@media print{header,.eval-actions{display:none!important}.assessment fieldset{break-inside:avoid}}
 [hidden].eval-link,[hidden].inline-assessment{display:none}.inline-assessment{width:min(94%,820px);margin:0 auto 24px;text-align:start}.inline-assessment summary{width:fit-content;cursor:pointer;padding:10px 4px;color:#52655e;font-size:15px}.inline-assessment fieldset{margin:2px 0}.eval-actions #new-session{padding:10px;border-radius:10px}
+.result-location{text-align:center;margin:0 auto 24px}.result-location .eval-link{padding:10px 24px}.assessment .session-summary{padding:16px;margin:16px 0;background:#e7ede4;border-radius:16px}
 </style>
-<template id="assessment-template"><section class="assessment"><h1>التقييم النهائي</h1><p>للأخصائي أو المرافق. قيِّم أداء الطفل في كل نشاط بحسب ما لاحظته خلال هذه الجلسة.</p><fieldset><legend>التعرّف على الأشياء</legend><p>اختيار صورة الغرض عند سماع اسمه.</p>
+<template id="assessment-template"><section class="assessment"><h1>التقييم النهائي</h1><section class="session-summary" aria-live="polite"><h2>نتيجة الجلسة</h2><p id="assessment-count"></p><ul id="skill-results"></ul></section><p>للأخصائي أو المرافق. قيِّم أداء الطفل في كل نشاط بحسب ما لاحظته خلال هذه الجلسة.</p><fieldset><legend>التعرّف على الأشياء</legend><p>اختيار صورة الغرض عند سماع اسمه.</p>
 <div class="levels"><label><input type="radio" name="skill0" value="independent"> أدّى المهارة باستقلالية</label>
 <label><input type="radio" name="skill0" value="assisted"> أدّى المهارة بمساعدة</label>
 <label><input type="radio" name="skill0" value="partial"> حاول ولم يُكمل المهارة</label>
@@ -26,7 +28,7 @@
 <label><input type="radio" name="skill2" value="partial"> حاول ولم يُكمل المهارة</label>
 <label><input type="radio" name="skill2" value="no-response"> لم تظهر استجابة في هذه المحاولة</label>
 <label><input type="radio" name="skill2" value="skipped"> لم يُنفَّذ النشاط</label></div>
-<div class="support" hidden><strong>خطة الدعم التعليمي</strong><p data-for="partial" hidden>قرّب الخيارين وانتظر حتى يُكمل الطفل اختياره بالإشارة أو اللمس أو الكلام، ثم قدّم له الغرض الذي اختاره.</p><p data-for="no-response" hidden>اعرض غرضين مألوفين واسأله «شو تريد؟». امنحه وقتًا، وتقبّل طريقته في الطلب. إذا رغب في التوقف، أتح فرصة أخرى لاحقًا.</p></div></fieldset><section aria-live="polite"><h2>نتيجة الجلسة</h2><p id="assessment-count"></p><ul id="skill-results"></ul></section><div class="eval-actions"><button class="action" id="print-result">طباعة التقييم</button> <button id="new-session">بدء جلسة جديدة</button> <a href="./index.html">العودة إلى الأنشطة</a></div></section></template>
+<div class="support" hidden><strong>خطة الدعم التعليمي</strong><p data-for="partial" hidden>قرّب الخيارين وانتظر حتى يُكمل الطفل اختياره بالإشارة أو اللمس أو الكلام، ثم قدّم له الغرض الذي اختاره.</p><p data-for="no-response" hidden>اعرض غرضين مألوفين واسأله «شو تريد؟». امنحه وقتًا، وتقبّل طريقته في الطلب. إذا رغب في التوقف، أتح فرصة أخرى لاحقًا.</p></div></fieldset><div class="eval-actions"><button class="action" id="print-result">طباعة التقييم</button> <button id="new-session">بدء جلسة جديدة</button> <a href="./index.html">العودة إلى الأنشطة</a></div></section></template>
 <script>
 (() => {
   const view = document.getElementById('view');
@@ -96,7 +98,7 @@
   toggle.checked = sessionStorage.getItem(prefix + 'enabled') === 'yes';
   function syncInline() {
     const stage = view.querySelector('#sample') ? 0 : view.querySelector('#room3') ? 1 : view.querySelector('#give, #end') ? 2 : -1;
-    document.querySelector('header .eval-link').hidden = stage !== -1;
+    document.getElementById('result-location').hidden = !view.querySelector('.activity-menu');
     inline.hidden = !toggle.checked || stage < 0;
     if (inline.hidden) { inline.open = false; inline.replaceChildren(); delete inline.dataset.stage; return; }
     if (inline.dataset.stage === String(stage)) return;
@@ -115,14 +117,5 @@
   window.addEventListener('pageshow', () => {syncInline(); const field = inline.querySelector('fieldset'); if (field) restore(field);});
   new MutationObserver(syncInline).observe(view, {childList:true, subtree:true});
   syncInline();
-  function addFinalLink() {
-    const end = view.querySelector('#end');
-    if (end && !view.querySelector('.eval-link')) {
-      const link = document.querySelector('header .eval-link').cloneNode(true);
-      link.hidden = false;
-      end.before(link);
-    }
-  }
-  new MutationObserver(addFinalLink).observe(view,{childList:true,subtree:true});
 })();
 </script></html>
